@@ -6,7 +6,7 @@ import com.scrumassistant.infrastructure.adapter.out.persistence.repository.JpaT
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,7 +27,7 @@ public class TimeLogRepositoryAdapter implements TimeLogRepositoryPort {
     }
 
     @Override
-    public List<TimeLog> findByTeamIdAndSprintDates(Long teamId, LocalDate startDate, LocalDate endDate) {
+    public List<TimeLog> findByTeamIdAndSprintDates(Long teamId, LocalDateTime startDate, LocalDateTime endDate) {
         return jpaRepository.findByTeamId(teamId);
     }
 

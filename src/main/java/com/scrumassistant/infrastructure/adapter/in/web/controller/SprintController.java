@@ -38,10 +38,25 @@ public class SprintController {
                 .orElse(ResponseEntity.noContent().build());
     }
 
+    @GetMapping("/team/{teamId}")
+    public List<SprintDto> findByTeamId(@PathVariable Long teamId) {
+        return sprintUseCase.findByTeamId(teamId).stream()
+                .map(SprintMapper::toDto)
+                .toList();
+    }
+
     @PostMapping
     public ResponseEntity<SprintDto> create(@Valid @RequestBody CreateSprintRequest request) {
         var sprint = sprintUseCase.create(SprintMapper.toEntity(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(SprintMapper.toDto(sprint));
+    }
+
+    @PostMapping("/batch")
+    public ResponseEntity<List<SprintDto>> createBatch(@Valid @RequestBody List<CreateSprintRequest> requests) {
+        var sprints = requests.stream().map(SprintMapper::toEntity).toList();
+        var saved = sprintUseCase.createAll(sprints);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(saved.stream().map(SprintMapper::toDto).toList());
     }
 
     @PutMapping("/{id}")

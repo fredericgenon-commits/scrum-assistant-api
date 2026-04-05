@@ -5,5 +5,6 @@ public record TeamDto(
         String name,
         Long scrumMasterId,
         String scrumMasterName,
-        Integer timeLogThreshold
+        Integer timeLogThreshold,
+        String startHour
 ) {}

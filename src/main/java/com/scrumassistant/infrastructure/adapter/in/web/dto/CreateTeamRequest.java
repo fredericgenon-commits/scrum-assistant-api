@@ -6,5 +6,6 @@ public record CreateTeamRequest(
         @NotBlank(message = "Team name is required")
         String name,
         Long scrumMasterId,
-        Integer timeLogThreshold
+        Integer timeLogThreshold,
+        String startHour
 ) {}
