@@ -6,7 +6,7 @@ spring:
     name: scrum-assistant-api
 
   datasource:
-    url: jdbc:h2:mem:scrumassistant
+    url: jdbc:h2:file:./data/scrumassistant
     driver-class-name: org.h2.Driver
     username: sa
     password:

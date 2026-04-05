@@ -3,6 +3,8 @@ stages:
   - test
   - package
 
+image: eclipse-temurin:22-jdk
+
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository -Djava.awt.headless=true"
   MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
@@ -18,7 +20,6 @@ cache:
 # ---------------------------------------------------------------------------
 build:
   stage: build
-  image: eclipse-temurin:22-jdk
   script:
     - chmod +x mvnw
     - ./mvnw $MAVEN_CLI_OPTS compile
@@ -34,7 +35,6 @@ build:
 # ---------------------------------------------------------------------------
 test:
   stage: test
-  image: eclipse-temurin:22-jdk
   script:
     - chmod +x mvnw
     - ./mvnw $MAVEN_CLI_OPTS test
@@ -54,7 +54,6 @@ test:
 # ---------------------------------------------------------------------------
 package:
   stage: package
-  image: eclipse-temurin:22-jdk
   script:
     - chmod +x mvnw
     - ./mvnw $MAVEN_CLI_OPTS package -DskipTests
