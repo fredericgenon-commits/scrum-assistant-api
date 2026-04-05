@@ -2,14 +2,10 @@ stages:
   - build
   - test
   - package
-#  - docker
-#  - deploy
 
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository -Djava.awt.headless=true"
   MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
-  IMAGE_NAME: $CI_REGISTRY_IMAGE
-  IMAGE_TAG: $CI_COMMIT_SHORT_SHA
 
 # Cache Maven dependencies between jobs
 cache:
@@ -18,7 +14,7 @@ cache:
     - .m2/repository
 
 # ---------------------------------------------------------------------------
-# BUILD
+# BUILD — déclenché sur develop après merge d'une MR
 # ---------------------------------------------------------------------------
 build:
   stage: build
@@ -30,6 +26,8 @@ build:
     paths:
       - target/classes
     expire_in: 1 hour
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE == "push"'
 
 # ---------------------------------------------------------------------------
 # TEST
@@ -48,6 +46,8 @@ test:
     paths:
       - target/surefire-reports/
     expire_in: 1 week
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE == "push"'
 
 # ---------------------------------------------------------------------------
 # PACKAGE
@@ -62,10 +62,8 @@ package:
     paths:
       - target/*.jar
     expire_in: 1 week
-  only:
-    - main
-    - develop
-    - /^release\/.*/
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE == "push"'
 
 # ---------------------------------------------------------------------------
 # DOCKER BUILD & PUSH
