@@ -21,7 +21,7 @@ cache:
 build:
   stage: build
   script:
-    - chmod +x mvnw
+    - chmod +x mvnw .mvn/wrapper/maven/bin/mvn
     - ./mvnw $MAVEN_CLI_OPTS compile
   artifacts:
     paths:
@@ -36,7 +36,7 @@ build:
 test:
   stage: test
   script:
-    - chmod +x mvnw
+    - chmod +x mvnw .mvn/wrapper/maven/bin/mvn
     - ./mvnw $MAVEN_CLI_OPTS test
   artifacts:
     when: always
@@ -55,7 +55,7 @@ test:
 package:
   stage: package
   script:
-    - chmod +x mvnw
+    - chmod +x mvnw .mvn/wrapper/maven/bin/mvn
     - ./mvnw $MAVEN_CLI_OPTS package -DskipTests
   artifacts:
     paths:
