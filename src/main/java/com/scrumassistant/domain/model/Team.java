@@ -25,3 +25,4 @@ public class Team {
     @Column(name = "time_log_threshold")
     private Integer timeLogThreshold;
 }
+
