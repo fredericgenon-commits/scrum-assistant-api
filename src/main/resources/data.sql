@@ -2,6 +2,8 @@
 -- Uses MERGE INTO (H2 upsert) so this script is idempotent and safe to run on every startup.
 
 -- Developers (insert first since Team references Developer as scrum master)
+MERGE INTO developers (id, name, display_name, jira_key, team_id) KEY(id) VALUES (6, 'fgenon', 'Frederic Genon', 'fgenon', NULL);
+MERGE INTO developers (id, name, display_name, jira_key, team_id) KEY(id) VALUES (7, 'rmulhauser', 'Remy Mulhauser', 'rmulhauser', NULL);
 MERGE INTO developers (id, name, display_name, jira_key, team_id) KEY(id) VALUES (1, 'jdoe', 'John Doe', 'JDOE', NULL);
 MERGE INTO developers (id, name, display_name, jira_key, team_id) KEY(id) VALUES (2, 'asmith', 'Alice Smith', 'ASMITH', NULL);
 MERGE INTO developers (id, name, display_name, jira_key, team_id) KEY(id) VALUES (3, 'bwilson', 'Bob Wilson', 'BWILSON', NULL);
@@ -9,20 +11,23 @@ MERGE INTO developers (id, name, display_name, jira_key, team_id) KEY(id) VALUES
 MERGE INTO developers (id, name, display_name, jira_key, team_id) KEY(id) VALUES (5, 'dlee', 'David Lee', 'DLEE', NULL);
 
 -- Team
-MERGE INTO teams (id, name, scrum_master_id, time_log_threshold, start_hour) KEY(id) VALUES (1, 'Core', 1, 360, TIME '09:30:00');
+MERGE INTO teams (id, name, scrum_master_id, time_log_threshold, start_hour) KEY(id) VALUES (1, 'Core', 1, 60, TIME '10:00:00');
+MERGE INTO teams (id, name, scrum_master_id, time_log_threshold, start_hour) KEY(id) VALUES (2, 'Portal', 1, 60, TIME '10:00:00');
 
 -- Assign developers to team
-UPDATE developers SET team_id = 1 WHERE id IN (1, 2, 3, 4, 5);
+UPDATE developers SET team_id = 1 WHERE id IN (2, 4, 6);
+UPDATE developers SET team_id = 1 WHERE id IN (1, 3, 5, 7);
 
 -- Sprints (PIP1 for Core team, year 2026) — contiguous: endDate of sprint N = startDate of sprint N+1
--- Sprint 1: 2 weeks (Mar 9 -> Mar 23)
-MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (1, 'Core_26_PIP1_Sprint1', TIMESTAMP '2026-03-09 09:30:00', TIMESTAMP '2026-03-23 09:30:00', 85, 1);
--- Sprint 2: 2 weeks (Mar 23 -> Apr 6)
-MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (2, 'Core_26_PIP1_Sprint2', TIMESTAMP '2026-03-23 09:30:00', TIMESTAMP '2026-04-06 09:30:00', 80, 1);
--- Sprint 3: 2 weeks (Apr 6 -> Apr 20)
-MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (3, 'Core_26_PIP1_Sprint3', TIMESTAMP '2026-04-06 09:30:00', TIMESTAMP '2026-04-20 09:30:00', NULL, 1);
--- Sprint 4: 1 week (Apr 20 -> Apr 27)
-MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (4, 'Core_26_PIP1_Sprint4', TIMESTAMP '2026-04-20 09:30:00', TIMESTAMP '2026-04-27 09:30:00', NULL, 1);
+MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (1, 'Core_26_PIP1_Sprint1', TIMESTAMP '2026-01-05 10:00:00', TIMESTAMP '2026-01-19 10:00:00', 70, 1);
+MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (2, 'Core_26_PIP1_Sprint2', TIMESTAMP '2026-01-19 10:00:00', TIMESTAMP '2026-02-02 10:00:00', 70, 1);
+MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (3, 'Core_26_PIP1_Sprint3', TIMESTAMP '2026-02-02 10:00:00', TIMESTAMP '2026-02-16 10:00:00', 70, 1);
+MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (4, 'Core_26_PIP1_Sprint4', TIMESTAMP '2026-02-16 10:00:00', TIMESTAMP '2026-02-23 10:00:00', 70, 1);
+
+MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (5, 'Portal_26_PIP1_Sprint1', TIMESTAMP '2026-01-05 10:00:00', TIMESTAMP '2026-01-19 10:00:00', 70, 2);
+MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (6, 'Portal_26_PIP1_Sprint2', TIMESTAMP '2026-01-19 10:00:00', TIMESTAMP '2026-02-02 10:00:00', 70, 2);
+MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (7, 'Portal_26_PIP1_Sprint3', TIMESTAMP '2026-02-02 10:00:00', TIMESTAMP '2026-02-16 10:00:00', 70, 2);
+MERGE INTO sprints (id, name, start_date, end_date, velocity, team_id) KEY(id) VALUES (8, 'Portal_26_PIP1_Sprint4', TIMESTAMP '2026-02-16 10:00:00', TIMESTAMP '2026-02-23 10:00:00', 70, 2);
 
 -- Jira Tickets
 MERGE INTO jira_tickets (id, ticket_key, summary, requirement, delivery_method, project) KEY(id) VALUES (1, 'PROJ-101', 'Implement user authentication', 'REQ-AUTH', 'PROJECT', 'Portal');
