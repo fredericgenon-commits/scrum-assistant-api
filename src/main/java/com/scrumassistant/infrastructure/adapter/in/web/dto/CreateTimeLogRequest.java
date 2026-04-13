@@ -8,6 +8,8 @@ public record CreateTimeLogRequest(
         Long developerId,
         @NotNull(message = "Jira Ticket ID is required")
         Long jiraTicketId,
+        @NotNull(message = "Logged date is required")
+        String loggedDate,
         @NotNull(message = "Time spent is required")
         @Positive(message = "Time spent must be positive")
         Long timeSpentMinutes

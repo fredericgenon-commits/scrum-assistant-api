@@ -1,5 +1,6 @@
 package com.scrumassistant.domain.port.in;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -21,5 +22,23 @@ public interface ReportUseCase {
             long minutes
     ) {}
 
+    record DeveloperDailyReport(
+            Long developerId,
+            String developerName,
+            List<DailyTimeEntry> entries
+    ) {}
+
+    record DailyTimeEntry(
+            String ticketKey,
+            String summary,
+            String project,
+            String epic,
+            String deliveryMethod,
+            LocalDate date,
+            long minutes
+    ) {}
+
     List<DeveloperTimeReport> getTeamSprintReport(Long teamId, Long sprintId);
+
+    DeveloperDailyReport getDeveloperSprintReport(Long developerId, Long sprintId);
 }

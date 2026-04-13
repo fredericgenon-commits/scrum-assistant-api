@@ -6,5 +6,6 @@ public record TimeLogDto(
         String developerName,
         Long jiraTicketId,
         String jiraTicketKey,
+        String loggedDate,
         Long timeSpentMinutes
 ) {}

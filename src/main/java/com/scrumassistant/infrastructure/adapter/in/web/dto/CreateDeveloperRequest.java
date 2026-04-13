@@ -7,5 +7,6 @@ public record CreateDeveloperRequest(
         String name,
         String displayName,
         String jiraKey,
+        java.math.BigDecimal occupation,
         Long teamId
 ) {}
