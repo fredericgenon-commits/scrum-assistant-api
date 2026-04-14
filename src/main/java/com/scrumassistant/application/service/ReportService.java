@@ -64,6 +64,7 @@ public class ReportService implements ReportUseCase {
                             developer.getId(),
                             developer.getDisplayName() != null ? developer.getDisplayName() : developer.getName(),
                             totalMinutes,
+                            developer.getOccupation(),
                             details
                     );
                 })
