@@ -30,6 +30,9 @@ public class Developer {
     @Column(precision = 3, scale = 2)
     private BigDecimal occupation;
 
+    @Column
+    private String email;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "team_id")
     @JsonIgnore

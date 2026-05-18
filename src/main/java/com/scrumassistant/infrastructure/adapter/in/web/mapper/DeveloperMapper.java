@@ -16,6 +16,7 @@ public final class DeveloperMapper {
                 developer.getDisplayName(),
                 developer.getJiraKey(),
                 developer.getOccupation(),
+                developer.getEmail(),
                 developer.getTeam() != null ? developer.getTeam().getId() : null,
                 developer.getTeam() != null ? developer.getTeam().getName() : null
         );
@@ -27,6 +28,7 @@ public final class DeveloperMapper {
                 .displayName(request.displayName())
                 .jiraKey(request.jiraKey())
                 .occupation(request.occupation())
+                .email(request.email())
                 .build();
         if (request.teamId() != null) {
             developer.setTeam(Team.builder().id(request.teamId()).build());

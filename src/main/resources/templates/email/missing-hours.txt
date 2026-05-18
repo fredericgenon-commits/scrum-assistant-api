@@ -1,0 +1,24 @@
+SCRUM ASSISTANT
+Missing time logs
+==================================================
+
+Hello team,
+
+This is an automated reminder for sprint [(${sprintName})] of team [(${teamName})].
+
+The following team members have at least one working day in the current sprint where less than the expected daily time has been logged:
+
+  Base [(${baseHours})] h - team tolerance [(${toleranceHours})] h, pro-rated by occupation.
+
+[# th:each="dev : ${developers}"]
+[(${dev.name})] (threshold [(${dev.thresholdHours})] h)
+----------------------------------------
+[# th:each="day : ${dev.days}"]  * [(${#temporals.format(day.date, 'EEE dd MMM yyyy')})] : [(${day.bookedHours})] h
+[/]
+[/]
+
+Please update your time logs as soon as possible.
+Scrum master in copy: [(${scrumMasterName})].
+
+--------------------------------------------------
+This email was generated automatically by Scrum Assistant.

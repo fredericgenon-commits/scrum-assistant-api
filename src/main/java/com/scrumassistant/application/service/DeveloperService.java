@@ -55,6 +55,7 @@ public class DeveloperService implements DeveloperUseCase {
         existing.setDisplayName(developer.getDisplayName());
         existing.setJiraKey(developer.getJiraKey());
         existing.setOccupation(developer.getOccupation());
+        existing.setEmail(developer.getEmail());
         if (developer.getTeam() != null && developer.getTeam().getId() != null) {
             var team = teamRepository.findById(developer.getTeam().getId())
                     .orElseThrow(() -> new EntityNotFoundException("Team", developer.getTeam().getId()));
