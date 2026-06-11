@@ -1,6 +1,7 @@
 package com.scrumassistant.infrastructure.adapter.in.web.mapper;
 
 import com.scrumassistant.domain.model.Sprint;
+import com.scrumassistant.domain.model.Team;
 import com.scrumassistant.infrastructure.adapter.in.web.dto.CreateSprintRequest;
 import com.scrumassistant.infrastructure.adapter.in.web.dto.SprintDto;
 
@@ -13,15 +14,22 @@ public final class SprintMapper {
                 sprint.getId(),
                 sprint.getName(),
                 sprint.getStartDate(),
-                sprint.getEndDate()
+                sprint.getEndDate(),
+                sprint.getVelocity(),
+                sprint.getTeam() != null ? sprint.getTeam().getId() : null,
+                sprint.getTeam() != null ? sprint.getTeam().getName() : null
         );
     }
 
     public static Sprint toEntity(CreateSprintRequest request) {
-        return Sprint.builder()
+        var builder = Sprint.builder()
                 .name(request.name())
                 .startDate(request.startDate())
                 .endDate(request.endDate())
-                .build();
+                .velocity(request.velocity());
+        if (request.teamId() != null) {
+            builder.team(Team.builder().id(request.teamId()).build());
+        }
+        return builder.build();
     }
 }

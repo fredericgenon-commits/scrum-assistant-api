@@ -5,6 +5,8 @@ public record DeveloperDto(
         String name,
         String displayName,
         String jiraKey,
+        java.math.BigDecimal occupation,
+        String email,
         Long teamId,
         String teamName
 ) {}

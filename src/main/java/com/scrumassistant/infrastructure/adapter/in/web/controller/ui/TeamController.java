@@ -1,4 +1,4 @@
-package com.scrumassistant.infrastructure.adapter.in.web.controller;
+package com.scrumassistant.infrastructure.adapter.in.web.controller.ui;
 
 import com.scrumassistant.domain.port.in.TeamUseCase;
 import com.scrumassistant.infrastructure.adapter.in.web.dto.CreateTeamRequest;
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/teams")
+@RequestMapping("/api/ui/teams")
 @RequiredArgsConstructor
 public class TeamController {
 

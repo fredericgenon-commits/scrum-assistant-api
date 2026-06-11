@@ -6,6 +6,8 @@ import com.scrumassistant.domain.model.TimeLog;
 import com.scrumassistant.infrastructure.adapter.in.web.dto.CreateTimeLogRequest;
 import com.scrumassistant.infrastructure.adapter.in.web.dto.TimeLogDto;
 
+import java.time.LocalDate;
+
 public final class TimeLogMapper {
 
     private TimeLogMapper() {}
@@ -17,6 +19,7 @@ public final class TimeLogMapper {
                 timeLog.getDeveloper() != null ? timeLog.getDeveloper().getDisplayName() : null,
                 timeLog.getJiraTicket() != null ? timeLog.getJiraTicket().getId() : null,
                 timeLog.getJiraTicket() != null ? timeLog.getJiraTicket().getKey() : null,
+                timeLog.getLoggedDate() != null ? timeLog.getLoggedDate().toString() : null,
                 timeLog.getTimeSpentMinutes()
         );
     }
@@ -25,6 +28,7 @@ public final class TimeLogMapper {
         return TimeLog.builder()
                 .developer(Developer.builder().id(request.developerId()).build())
                 .jiraTicket(JiraTicket.builder().id(request.jiraTicketId()).build())
+                .loggedDate(LocalDate.parse(request.loggedDate()))
                 .timeSpentMinutes(request.timeSpentMinutes())
                 .build();
     }

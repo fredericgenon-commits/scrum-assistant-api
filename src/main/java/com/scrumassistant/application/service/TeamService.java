@@ -47,6 +47,7 @@ public class TeamService implements TeamUseCase {
         var existing = findById(id);
         existing.setName(team.getName());
         existing.setTimeLogThreshold(team.getTimeLogThreshold());
+        existing.setStartHour(team.getStartHour());
         if (team.getScrumMaster() != null && team.getScrumMaster().getId() != null) {
             var scrumMaster = developerRepository.findById(team.getScrumMaster().getId())
                     .orElseThrow(() -> new EntityNotFoundException("Developer", team.getScrumMaster().getId()));

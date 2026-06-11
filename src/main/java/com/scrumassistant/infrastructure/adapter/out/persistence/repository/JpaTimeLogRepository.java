@@ -15,13 +15,20 @@ public interface JpaTimeLogRepository extends JpaRepository<TimeLog, Long> {
     @Query("SELECT tl FROM TimeLog tl " +
            "JOIN FETCH tl.developer d " +
            "JOIN FETCH tl.jiraTicket jt " +
-           "WHERE d.team.id = :teamId")
-    List<TimeLog> findByTeamId(@Param("teamId") Long teamId);
+           "WHERE d.team.id = :teamId " +
+           "AND tl.loggedDate >= :startDate AND tl.loggedDate < :endDate")
+    List<TimeLog> findByTeamIdAndDateRange(
+            @Param("teamId") Long teamId,
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate);
 
     @Query("SELECT tl FROM TimeLog tl " +
            "JOIN FETCH tl.developer d " +
            "JOIN FETCH tl.jiraTicket jt " +
-           "WHERE d.team.id = :teamId")
-    List<TimeLog> findByTeamIdAndSprintDates(
-            @Param("teamId") Long teamId);
+           "WHERE tl.developer.id = :developerId " +
+           "AND tl.loggedDate >= :startDate AND tl.loggedDate < :endDate")
+    List<TimeLog> findByDeveloperIdAndDateRange(
+            @Param("developerId") Long developerId,
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate);
 }

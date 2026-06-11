@@ -6,7 +6,7 @@ import com.scrumassistant.infrastructure.adapter.out.persistence.repository.JpaS
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,8 +27,13 @@ public class SprintRepositoryAdapter implements SprintRepositoryPort {
     }
 
     @Override
-    public Optional<Sprint> findByDate(LocalDate date) {
-        return jpaRepository.findByDate(date);
+    public Optional<Sprint> findByDate(LocalDateTime dateTime) {
+        return jpaRepository.findByDate(dateTime);
+    }
+
+    @Override
+    public List<Sprint> findByTeamId(Long teamId) {
+        return jpaRepository.findByTeamId(teamId);
     }
 
     @Override

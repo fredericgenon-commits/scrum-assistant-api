@@ -3,6 +3,8 @@ package com.scrumassistant.domain.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalTime;
+
 @Entity
 @Table(name = "teams")
 @Data
@@ -24,4 +26,8 @@ public class Team {
 
     @Column(name = "time_log_threshold")
     private Integer timeLogThreshold;
+
+    @Column(name = "start_hour")
+    private LocalTime startHour;
 }
+

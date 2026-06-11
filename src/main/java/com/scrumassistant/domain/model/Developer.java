@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "developers")
 @Data
@@ -24,6 +26,12 @@ public class Developer {
 
     @Column(name = "jira_key")
     private String jiraKey;
+
+    @Column(precision = 3, scale = 2)
+    private BigDecimal occupation;
+
+    @Column
+    private String email;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "team_id")

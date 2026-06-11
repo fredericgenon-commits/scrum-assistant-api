@@ -1,0 +1,155 @@
+stages:
+  - build
+  - test
+  - package
+
+image: eclipse-temurin:22-jdk
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository -Djava.awt.headless=true"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
+
+# Cache Maven dependencies between jobs
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .m2/repository
+
+# ---------------------------------------------------------------------------
+# BUILD — déclenché sur develop après merge d'une MR
+# ---------------------------------------------------------------------------
+build:
+  stage: build
+  script:
+    - chmod +x mvnw .mvn/wrapper/maven/bin/mvn
+    - ./mvnw $MAVEN_CLI_OPTS compile
+  artifacts:
+    paths:
+      - target/classes
+    expire_in: 1 hour
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE == "push"'
+
+# ---------------------------------------------------------------------------
+# TEST
+# ---------------------------------------------------------------------------
+test:
+  stage: test
+  script:
+    - chmod +x mvnw .mvn/wrapper/maven/bin/mvn
+    - ./mvnw $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - target/surefire-reports/TEST-*.xml
+    paths:
+      - target/surefire-reports/
+    expire_in: 1 week
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE == "push"'
+
+# ---------------------------------------------------------------------------
+# PACKAGE
+# ---------------------------------------------------------------------------
+package:
+  stage: package
+  script:
+    - chmod +x mvnw .mvn/wrapper/maven/bin/mvn
+    - ./mvnw $MAVEN_CLI_OPTS package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 week
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE == "push"'
+
+# ---------------------------------------------------------------------------
+# DOCKER BUILD & PUSH
+# ---------------------------------------------------------------------------
+#docker-build:
+#  stage: docker
+#  image: docker:24
+#  services:
+#    - docker:24-dind
+#  variables:
+#    DOCKER_TLS_CERTDIR: "/certs"
+#  before_script:
+#    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#  script:
+#    - docker build -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest .
+#    - docker push $IMAGE_NAME:$IMAGE_TAG
+#    - docker push $IMAGE_NAME:latest
+#  needs:
+#    - package
+#  only:
+#    - main
+#    - develop
+#    - /^release\/.*/
+
+# ---------------------------------------------------------------------------
+# DEPLOY
+# ---------------------------------------------------------------------------
+#deploy-staging:
+#  stage: deploy
+#  image: alpine:3.20
+#  environment:
+#    name: staging
+#    url: https://staging.scrum-assistant.example.com
+#  before_script:
+#    - apk add --no-cache openssh-client
+#    - eval $(ssh-agent -s)
+#    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+#    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+#    - ssh-keyscan $STAGING_HOST >> ~/.ssh/known_hosts
+#  script:
+#    - |
+#      ssh $STAGING_USER@$STAGING_HOST "
+#        docker pull $IMAGE_NAME:$IMAGE_TAG &&
+#        docker stop scrum-assistant-api || true &&
+#        docker rm scrum-assistant-api || true &&
+#        docker run -d \
+#          --name scrum-assistant-api \
+#          --restart unless-stopped \
+#          -p 8080:8080 \
+#          -e SPRING_PROFILES_ACTIVE=staging \
+#          -e JWT_SECRET=$JWT_SECRET \
+#          $IMAGE_NAME:$IMAGE_TAG
+#      "
+#  needs:
+#    - docker-build
+#  only:
+#    - develop
+#
+#deploy-production:
+#  stage: deploy
+#  image: alpine:3.20
+#  environment:
+#    name: production
+#    url: https://scrum-assistant.example.com
+#  before_script:
+#    - apk add --no-cache openssh-client
+#    - eval $(ssh-agent -s)
+#    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+#    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+#    - ssh-keyscan $PROD_HOST >> ~/.ssh/known_hosts
+#  script:
+#    - |
+#      ssh $PROD_USER@$PROD_HOST "
+#        docker pull $IMAGE_NAME:$IMAGE_TAG &&
+#        docker stop scrum-assistant-api || true &&
+#        docker rm scrum-assistant-api || true &&
+#        docker run -d \
+#          --name scrum-assistant-api \
+#          --restart unless-stopped \
+#          -p 8080:8080 \
+#          -e SPRING_PROFILES_ACTIVE=production \
+#          -e JWT_SECRET=$JWT_SECRET \
+#          $IMAGE_NAME:$IMAGE_TAG
+#      "
+#  needs:
+#    - docker-build
+#  when: manual
+#  only:
+#    - main
+#    - /^release\/.*/

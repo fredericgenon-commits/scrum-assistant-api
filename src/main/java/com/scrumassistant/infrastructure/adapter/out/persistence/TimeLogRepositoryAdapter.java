@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,8 +28,13 @@ public class TimeLogRepositoryAdapter implements TimeLogRepositoryPort {
     }
 
     @Override
-    public List<TimeLog> findByTeamIdAndSprintDates(Long teamId, LocalDate startDate, LocalDate endDate) {
-        return jpaRepository.findByTeamId(teamId);
+    public List<TimeLog> findByTeamIdAndSprintDates(Long teamId, LocalDateTime startDate, LocalDateTime endDate) {
+        return jpaRepository.findByTeamIdAndDateRange(teamId, startDate.toLocalDate(), endDate.toLocalDate());
+    }
+
+    @Override
+    public List<TimeLog> findByDeveloperIdAndDateRange(Long developerId, LocalDate startDate, LocalDate endDate) {
+        return jpaRepository.findByDeveloperIdAndDateRange(developerId, startDate, endDate);
     }
 
     @Override

@@ -1,10 +1,13 @@
 package com.scrumassistant.infrastructure.adapter.in.web.dto;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public record SprintDto(
         Long id,
         String name,
-        LocalDate startDate,
-        LocalDate endDate
+        LocalDateTime startDate,
+        LocalDateTime endDate,
+        Integer velocity,
+        Long teamId,
+        String teamName
 ) {}

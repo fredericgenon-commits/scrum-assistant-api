@@ -1,4 +1,4 @@
-package com.scrumassistant.infrastructure.adapter.in.web.controller;
+package com.scrumassistant.infrastructure.adapter.in.web.controller.ui;
 
 import com.scrumassistant.domain.port.in.TimeLogUseCase;
 import com.scrumassistant.infrastructure.adapter.in.web.dto.CreateTimeLogRequest;
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/time-logs")
+@RequestMapping("/api/ui/time-logs")
 @RequiredArgsConstructor
 public class TimeLogController {
 

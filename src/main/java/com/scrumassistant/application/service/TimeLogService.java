@@ -48,6 +48,7 @@ public class TimeLogService implements TimeLogUseCase {
     @Override
     public TimeLog update(Long id, TimeLog timeLog) {
         var existing = findById(id);
+        existing.setLoggedDate(timeLog.getLoggedDate());
         existing.setTimeSpentMinutes(timeLog.getTimeSpentMinutes());
         if (timeLog.getDeveloper() != null && timeLog.getDeveloper().getId() != null) {
             var developer = developerRepository.findById(timeLog.getDeveloper().getId())

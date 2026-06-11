@@ -1,0 +1,28 @@
+# Build output
+/target/
+build/
+
+# H2 database files
+/data/*.db
+/data/scrumassistant.mv.db
+/data/scrumassistant.trace.db
+
+# IntelliJ IDEA / IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+# Bundled Maven distribution (re-downloaded by mvnw via maven-wrapper.properties)
+.mvn/wrapper/maven/
+
+# Machine-specific local launch script
+start.cmd
+
+# OS / misc
+.DS_Store
+Thumbs.db
+*.log

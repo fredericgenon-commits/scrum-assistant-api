@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.Duration;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "time_logs")
@@ -25,6 +26,9 @@ public class TimeLog {
     @JoinColumn(name = "jira_ticket_id", nullable = false)
     @ToString.Exclude
     private JiraTicket jiraTicket;
+
+    @Column(name = "logged_date", nullable = false)
+    private LocalDate loggedDate;
 
     @Column(name = "time_spent_minutes", nullable = false)
     private Long timeSpentMinutes;
