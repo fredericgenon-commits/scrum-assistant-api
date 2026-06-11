@@ -16,6 +16,8 @@ out/
 
 # Maven
 .mvn/wrapper/maven-wrapper.jar
+# Bundled Maven distribution (re-downloaded by mvnw via maven-wrapper.properties)
+.mvn/wrapper/maven/
 
 # Machine-specific local launch script
 start.cmd
